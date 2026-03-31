@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAGOps Studio</title>
+    <!-- Google Fonts for sleek typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for dashboard graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>RAGOps<span class="gradient-text">Studio</span></h1>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="chat-tab">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    Chat Interface
+                </li>
+                <li data-tab="dashboard-tab">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                        <path d="M18 20V10M12 20V4M6 20v-6"></path>
+                    </svg>
+                    Observability
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- CHAT VIEW -->
+            <section id="chat-tab" class="view-section active">
+                <div class="view-header">
+                    <h2>Pipeline Console</h2>
+                    <div class="status-indicator">
+                        <span class="blinking-dot"></span> Pipeline Active
+                    </div>
+                </div>
+
+                <div class="chat-container glass-panel">
+                    <div class="chat-history" id="chat-history">
+                        <div class="message system">
+                            <div class="message-bubble">
+                                <p>Welcome to RAGOps Engine. How can I assist you today?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <form id="chat-form">
+                            <div class="input-wrapper">
+                                <input type="text" id="query-input" placeholder="Ask the RAG model..."
+                                    autocomplete="off" required>
+                                <button type="submit" class="send-btn">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DASHBOARD VIEW -->
+            <section id="dashboard-tab" class="view-section hidden">
+                <div class="view-header">
+                    <h2>Observability Metrics</h2>
+                    <button class="refresh-btn gradient-btn" id="refresh-metrics-btn">Refresh Data</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Top Metrics Cards -->
+                    <div class="metric-card glass-panel">
+                        <h3>Avg Latency</h3>
+                        <p class="metric-value giant-text" id="metric-avg-latency">--</p>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <h3>Lifetime Cost</h3>
+                        <p class="metric-value giant-text gradient-text" id="metric-lifetime-cost">--</p>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <h3>Failure Rate</h3>
+                        <p class="metric-value giant-text" id="metric-failure-rate">--</p>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="chart-container glass-panel span-2">
+                        <h3>Latency Over Time (s)</h3>
+                        <canvas id="latencyChart"></canvas>
+                    </div>
+                    <div class="chart-container glass-panel span-2">
+                        <h3>Cost Trace (USD)</h3>
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>

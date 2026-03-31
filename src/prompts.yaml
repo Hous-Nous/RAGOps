@@ -1,0 +1,24 @@
+# Versioned configuration for RAG prompts
+# This allows tracking the exact prompt version in the trace context.
+
+defaults:
+  model: "local-llama3"
+  ollama_model: "llama3"
+  temperature: 0.1
+  max_tokens: 1024
+
+system_prompt:
+  version: "1.0.0"
+  description: "Standard system prompt for the RAG assistant"
+  template: |
+    You are a helpful and knowledgeable AI assistant.
+    Use the following pieces of retrieved context to answer the question.
+    If you don't know the answer, just say that you don't know. 
+    Always cite the source document when providing facts.
+
+    Context:
+    {context}
+    
+    Question: {question}
+    
+    Answer:
